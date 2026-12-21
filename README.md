@@ -1,6 +1,6 @@
-# Amazon Sourcing Doctor — website
+# Sourcing Doctor for Amazon™ — website
 
-Public pages for the Amazon Sourcing Doctor Chrome extension (CapoStudioGoods):
+Public pages for the Sourcing Doctor for Amazon™ Chrome extension (CapoStudioGoods):
 
 - `index.html` — product and pricing
 - `privacy-policy.html` — Privacy Policy (linked from the Chrome Web Store listing)
