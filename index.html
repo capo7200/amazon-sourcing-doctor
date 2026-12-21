@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Sourcing Doctor — FBA &amp; FBM profit, ROI and max buy price on the Amazon product page</title>
+<meta name="description" content="Amazon Sourcing Doctor is a Chrome extension that calculates Amazon fees, net payout, net profit, ROI and max buy price locally on the product page you are viewing. Free fee calculator; Pro $9.99/month or $59/year.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://capo7200.github.io/amazon-sourcing-doctor/index.html">
+<link rel="icon" href="icon48.png" type="image/png">
+<style>
+  :root{
+    --ink:#15181c; --muted:#5b6570; --line:#e3e7ec; --bg:#ffffff;
+    --panel:#f6f8fa; --accent:#0f766e; --accent-ink:#0b5b55; --accent-bg:#eaf6f4;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --warn-line:#f0d9a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8ecf1; --muted:#a3adb9; --line:#2a3038; --bg:#12161b;
+      --panel:#181d24; --accent:#4fd1c5; --accent-ink:#7ee0d6; --accent-bg:#132724;
+      --warn:#f0c674; --warn-bg:#241f14; --warn-line:#4a3d1d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+      "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    word-break:keep-all;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink)}
+  html[data-lang="en"] .ko, html[data-lang="ko"] .en{display:none !important}
+
+  header.site{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:28px;height:28px;border-radius:7px;display:block}
+  .brand b{font-size:.98rem;letter-spacing:-.01em}
+  nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+  nav.links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+  .switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 13px;cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+
+  .hero{padding:42px 0 8px}
+  .hero h1{font-size:2rem;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em;max-width:26em}
+  .hero p.lead{font-size:1.04rem;color:var(--muted);margin:0 0 20px;max-width:42em}
+  ul.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none;font-size:.8rem}
+  ul.tags li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 11px;color:var(--muted)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;padding:11px 19px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.94rem;
+    border:1px solid var(--accent);background:var(--accent);color:#fff}
+  .btn:hover{opacity:.92}
+  .btn.ghost{background:transparent;color:var(--accent-ink);border-color:var(--line)}
+  p.fineprint{font-size:.84rem;color:var(--muted);margin:14px 0 0}
+
+  h2.sec{font-size:1.2rem;margin:44px 0 14px;letter-spacing:-.01em}
+  h2.sec .num{color:var(--accent);margin-right:.45em;font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:var(--panel)}
+  .card h3{margin:0 0 5px;font-size:.97rem;letter-spacing:-.01em}
+  .card p{margin:0;font-size:.9rem;color:var(--muted)}
+  ol.steps{margin:6px 0 0;padding-left:1.3em}
+  ol.steps li{margin:6px 0}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);
+    border-radius:8px;padding:12px 16px;margin:16px 0;font-size:.93rem}
+  .callout p{margin:0 0 8px}
+  .callout p:last-child{margin:0}
+  .callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.price{width:100%;min-width:620px;border-collapse:collapse;font-size:.92rem;margin:0}
+  table.price th, table.price td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+  table.price thead th{background:var(--panel);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);font-weight:600}
+  table.price tbody th{background:var(--panel);font-weight:500;font-size:.88rem;color:var(--ink);width:31%}
+  table.price .amount{display:block;font-size:1.28rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+  table.price .per{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+  table.price td.pro{background:var(--accent-bg)}
+  table.price thead th.pro{background:var(--accent-bg);color:var(--accent-ink)}
+  p.tablenote{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+
+  footer.site{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;color:var(--muted);
+    font-size:.86rem;margin-top:56px}
+  footer.site p{margin:0 0 6px}
+  footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 10px;font-size:.86rem}
+  footer.site a{color:var(--accent-ink)}
+
+  @media (max-width:600px){
+    .hero{padding:30px 0 4px}
+    .hero h1{font-size:1.5rem}
+    .topbar{gap:10px}
+    nav.links{order:3;width:100%;gap:14px;font-size:.86rem}
+  }
+  @media print{
+    .switch{display:none}
+    body{background:#fff;color:#000;font-size:11pt}
+    header.site,footer.site,.card{background:#fff}
+    a{color:#000;text-decoration:underline}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <img src="icon48.png" alt="" width="28" height="28">
+      <b>Amazon Sourcing Doctor</b>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="index.html" aria-current="page"><span class="en">Product</span><span class="ko">제품</span></a>
+      <a class="en" href="index.html#pricing">Pricing</a>
+      <a class="ko" href="index.html#pricing-ko">가격</a>
+      <a href="terms.html"><span class="en">Terms</span><span class="ko">이용약관</span></a>
+      <a href="refund-policy.html"><span class="en">Refunds</span><span class="ko">환불</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy</span><span class="ko">개인정보</span></a>
+    </nav>
+    <div class="switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="en" lang="en">
+
+  <section class="hero">
+    <h1>Know your profit before you buy — on the Amazon product page you are already viewing.</h1>
+    <p class="lead">
+      Amazon Sourcing Doctor is a Chrome extension that calculates Amazon FBA/FBM fees, net payout,
+      net profit, ROI, break-even price and max buy price from the page you have open. Everything runs
+      inside your browser: no account, no server, no refresh, no device lock.
+    </p>
+    <ul class="tags">
+      <li>Chrome extension</li>
+      <li>Manifest V3</li>
+      <li>Amazon.com &amp; Amazon.co.jp</li>
+      <li>Korean / Japanese seller mode</li>
+      <li>USD / KRW / JPY</li>
+      <li>Runs locally</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="#pricing">See pricing</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <p class="fineprint">
+      Free fee calculator, unlimited. Free edition from the Chrome Web Store — the store listing is
+      being prepared for submission. Pro edition: $9.99 per month or $59 per year. Digital product —
+      nothing is shipped.
+    </p>
+  </section>
+
+  <h2 class="sec" id="what"><span class="num">1.</span>What it does</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Fee calculator — free, unlimited</h3>
+      <p>
+        Sale price, buyer-paid shipping, purchase cost, forwarding / international shipping, prep and
+        labeling, other cost, advertising % and returns allowance %. US fee table: 37 referral
+        categories and the 2026 FBA fulfillment fee with the 3.5% fuel and logistics surcharge. Japan
+        fee table: Amazon.co.jp referral rates with 10% consumption tax and the FBA 配送代行手数料 table in
+        yen. Expand the math to see every fee line by line and the date the table was checked.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Product page diagnosis + on-page card</h3>
+      <p>
+        Open an Amazon.com or Amazon.co.jp product page, click the icon and press
+        “Diagnose this product”. The extension reads only what the page already shows — price, ASIN,
+        title, category, seller, FBA indication, rating and reviews — and shows net payout, net
+        profit, ROI, margin, max buy price and break-even price in the popup and as a small card on
+        the page. Free 3 times a day; unlimited with Pro.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Korean &amp; Japanese seller mode</h3>
+      <p>
+        Korean seller mode: import duty and import VAT on the landed cost (customs value = purchase
+        cost + international shipping, editable rates, de minimis notes). Japanese seller mode: duty
+        and 10% consumption tax with the ¥10,000 customs-value de minimis note. Display in USD, KRW or
+        JPY with your own reference exchange rates.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Pro sourcing log</h3>
+      <p>
+        Save diagnosed products with a tag (Good / Hold / Pass) and a note, filter by tag, edit or
+        delete entries, and export the log as a 17-column CSV file. Everything is stored in your own
+        browser.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Local only</h3>
+      <p>
+        The page reader and the calculator make no network requests. There is no account, no
+        analytics and no tracking. Three permissions only — activeTab, scripting, storage — and no
+        host permissions. When Pro is enabled, the only request is the licence key check with Dodo
+        Payments.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Honest limits</h3>
+      <p>
+        No Keepa charts, no BSR sales estimates, no revenue or traffic estimates, no IP or
+        selling-restriction checks, no bulk scanning. Amazon.com (US) and Amazon.co.jp (JP) product
+        pages only — UK and DE are not supported in this version. If a value cannot be read, the
+        extension says so instead of inventing one.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="how"><span class="num">2.</span>How it works</h2>
+  <ol class="steps">
+    <li>Add Amazon Sourcing Doctor to Chrome — free, no account and no card.</li>
+    <li>Open an Amazon.com or Amazon.co.jp product page and click the extension icon. Press
+      <em>Diagnose this product</em>. The result appears in the popup and as a small card on the page.</li>
+    <li>Or open the <em>Fee calculator</em> tab and run any product by hand — unlimited and free.</li>
+    <li>With Pro: save the product to the sourcing log, tag it, add a note, and export the log as
+      CSV when you are done.</li>
+  </ol>
+
+  <h2 class="sec" id="pricing"><span class="num">3.</span>Pricing</h2>
+  <div class="table-scroll">
+    <table class="price">
+      <caption class="en" style="caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:8px">
+        Prices in US dollars. Amazon sellers, worldwide.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">&nbsp;</th>
+          <th scope="col">Free</th>
+          <th scope="col" class="pro">Pro — monthly</th>
+          <th scope="col" class="pro">Pro — annual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Price</th>
+          <td><span class="amount">$0</span><span class="per">free edition</span></td>
+          <td class="pro"><span class="amount">$9.99</span><span class="per">per month, billed monthly</span></td>
+          <td class="pro"><span class="amount">$59</span><span class="per">per year, billed yearly</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Fee calculator</th>
+          <td>Unlimited</td>
+          <td class="pro">Unlimited</td>
+          <td class="pro">Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Product page diagnosis + overlay card</th>
+          <td>3 a day (resets the next day, local time)</td>
+          <td class="pro">Unlimited</td>
+          <td class="pro">Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Korean / Japanese seller mode, USD / KRW / JPY</th>
+          <td>Included</td>
+          <td class="pro">Included</td>
+          <td class="pro">Included</td>
+        </tr>
+        <tr>
+          <th scope="row">Pro sourcing log<br><span style="font-weight:400;color:var(--muted);font-size:.85em">tags, notes, CSV export</span></th>
+          <td>—</td>
+          <td class="pro">Included</td>
+          <td class="pro">Included</td>
+        </tr>
+        <tr>
+          <th scope="row">Licence</th>
+          <td>—</td>
+          <td class="pro">One key works in every browser you use — no device limit, no machine fingerprint</td>
+          <td class="pro">One key works in every browser you use — no device limit, no machine fingerprint</td>
+        </tr>
+        <tr>
+          <th scope="row">Updates and support</th>
+          <td>Free · email</td>
+          <td class="pro">While the subscription is active · email</td>
+          <td class="pro">While the subscription is active · email</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tablenote">
+    The fee calculator is free and unlimited for everyone, and Pro does not take that away — buying
+    Pro makes diagnosis unlimited and adds the sourcing log. There is no lifetime plan. The annual
+    plan is $59 versus $119.88 for twelve monthly payments — it saves $60.88 a year.
+  </p>
+
+  <h3 style="font-size:1rem;margin:30px 0 8px">How buying Pro works</h3>
+  <p style="margin:0 0 10px">
+    When Pro opens, it will be sold through <strong>Dodo Payments</strong>, our merchant of record.
+    Dodo Payments handles the payment, the receipt, sales tax and any refund, and emails your licence
+    key and receipt immediately after payment. You paste the key into the extension's Pro tab to
+    unlock Pro.
+  </p>
+  <div class="callout warn">
+    <p>
+      <strong>Pro is not on sale yet.</strong> The edition being submitted to the Chrome Web Store is
+      the free 0.1.0 build, and Pro checkout is not connected in that build. Pro prices are shown here
+      as planned; nothing is charged until checkout opens in a later update.
+    </p>
+    <p>
+      Want to be told when Pro opens? Email
+      <a href="mailto:capostudio.biz@gmail.com?subject=Tell%20me%20when%20Amazon%20Sourcing%20Doctor%20Pro%20opens">capostudio.biz@gmail.com</a>
+      with the plan you want ($9.99/month or $59/year) and we will reply when it is available.
+    </p>
+  </div>
+
+  <h2 class="sec" id="delivery"><span class="num">4.</span>Delivery — digital product, nothing shipped</h2>
+  <div class="callout">
+    <p>
+      Amazon Sourcing Doctor is software. <strong>There is no physical product and no shipping
+      fee.</strong>
+    </p>
+    <p>
+      <strong>Free edition:</strong> instant access. Install it from the Chrome Web Store and it works
+      immediately — no waiting for a key.
+    </p>
+    <p>
+      <strong>Pro edition:</strong> instant access by email once checkout opens. Dodo Payments emails
+      your licence key and receipt as soon as the payment succeeds, typically within a minute. Enter
+      the key in the extension's Pro tab to unlock Pro. If the email does not arrive, write to us and
+      we will resend it or retrieve it from your Dodo Payments customer portal.
+    </p>
+  </div>
+
+  <h2 class="sec" id="policies"><span class="num">5.</span>Terms, refunds and privacy</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><a href="terms.html">Terms of Service</a></h3>
+      <p>The licence you get, what you may and may not do with the extension, and the limits of our liability.</p>
+    </div>
+    <div class="card">
+      <h3><a href="refund-policy.html">Refund &amp; Cancellation Policy</a></h3>
+      <p>14-day refunds, how to request one, and how to cancel a Pro subscription.</p>
+    </div>
+    <div class="card">
+      <h3><a href="privacy-policy.html">Privacy Policy</a></h3>
+      <p>Exactly what the extension reads, what stays in your browser, and the one licence check that leaves it.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="support"><span class="num">6.</span>Contact</h2>
+  <p>
+    Email <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> — questions, licence
+    problems, refunds and bug reports all go to the same address. We answer within two business days,
+    Monday to Friday, Korea Standard Time.
+  </p>
+
+  <h2 class="sec" id="about"><span class="num">7.</span>Who publishes it</h2>
+  <p>
+    Amazon Sourcing Doctor is published by Sunguk Ji, trading as CapoStudioGoods, an independent
+    seller based in the Republic of Korea.
+  </p>
+  <p style="font-size:.88rem;color:var(--muted)">
+    Amazon Sourcing Doctor is an independent tool. It is not affiliated with, endorsed by or
+    sponsored by Amazon.com, Inc. The name is used only to say that the extension works with Amazon
+    product pages. “Amazon”, “Amazon.com”, “Amazon.co.jp” and “Fulfillment by Amazon” are trademarks
+    of Amazon.com, Inc. or its affiliates. This is not a Google product; Chrome is a trademark of
+    Google LLC. Fee figures come from Amazon's published fee pages as of the date shown in the app
+    and may change; always confirm with your Seller Central fee preview. Duty and VAT are the rates
+    you enter — not tax advice.
+  </p>
+
+</div>
+
+<!-- ==================== 한국어 ==================== -->
+<div class="ko" lang="ko">
+
+  <section class="hero">
+    <h1>사기 전에 남는 돈을 먼저 확인하세요 — 보고 있는 아마존 상품 페이지에서 바로.</h1>
+    <p class="lead">
+      Amazon Sourcing Doctor는 열어 둔 아마존 상품 페이지에서 FBA/FBM 수수료, 실수령액, 순이익, ROI,
+      손익분기 판매가, 최대매입가를 계산하는 크롬 확장프로그램입니다. 모든 처리는 브라우저 안에서
+      이루어지며 계정도 서버도 없고, 새로고침도 기기 잠금도 없습니다.
+    </p>
+    <ul class="tags">
+      <li>크롬 확장프로그램</li>
+      <li>Manifest V3</li>
+      <li>Amazon.com · Amazon.co.jp</li>
+      <li>한국·일본 셀러 모드</li>
+      <li>USD · KRW · JPY</li>
+      <li>기기 안에서만 동작</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="#pricing-ko">가격 보기</a>
+      <a class="btn ghost" href="#how-ko">사용 방법</a>
+    </div>
+    <p class="fineprint">
+      수수료 계산기는 무제한 무료. 크롬 웹 스토어 무료판은 지금 제출을 준비 중입니다. Pro판: 월 $9.99
+      또는 연 $59. 디지털 제품이라 배송되는 물건은 없습니다.
+    </p>
+  </section>
+
+  <h2 class="sec" id="what-ko"><span class="num">1.</span>무엇을 하는 제품인가</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>수수료 계산기 — 무료, 무제한</h3>
+      <p>
+        판매가, 구매자 배송비, 매입가, 배대지·국제배송비, 검수·라벨비, 기타 비용, 광고비 %, 반품
+        충당 %를 입력합니다. US 수수료 표: 37개 카테고리 판매 수수료와 2026 FBA 배송대행 수수료(3.5%
+        유류·물류 할증 포함). JP 수수료 표: Amazon.co.jp 카테고리별 판매 수수료(소비세 10% 가산)와
+        엔화 FBA 配送代行手数料 표. 계산식을 펼치면 모든 수수료 줄과 표 확인 날짜가 보입니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>상품 페이지 진단 + 페이지 위 카드</h3>
+      <p>
+        Amazon.com 또는 Amazon.co.jp 상품 페이지를 열고 아이콘을 눌러 “이 상품 진단하기”를 실행하면,
+        페이지에 이미 표시된 값(가격, ASIN, 상품명, 카테고리, 판매자, FBA 표시, 평점·리뷰)만 읽어
+        실수령액, 순이익, ROI, 마진, 최대매입가, 손익분기 판매가를 팝업과 페이지 위 작은 카드로
+        보여 줍니다. 무료는 하루 3회, Pro는 무제한입니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>한국·일본 셀러 모드</h3>
+      <p>
+        한국 셀러 모드: 과세가격(매입가+국제배송비)에 관세율(기본 8%, 수정 가능)과 수입 부가세
+        10%(수정 가능)를 계산하고, 미국발 $200 · 그 외 $150 면세 한도를 안내합니다. 일본 셀러 모드:
+        관세와 소비세 10%, ¥10,000 면세 한도 안내. 표시 통화는 USD·KRW·JPY이며 참고 환율을 직접
+        넣을 수 있습니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Pro 소싱 기록장</h3>
+      <p>
+        진단한 상품을 태그(좋음/보류/버림)와 메모를 붙여 저장하고, 태그로 걸러 보고, 수정·삭제하고,
+        17열 CSV 파일로 내보냅니다. 기록은 모두 사용자 브라우저에만 저장됩니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>기기 안에서만</h3>
+      <p>
+        페이지 리더와 계산기는 네트워크 요청을 하지 않습니다. 계정·분석·추적이 없습니다. 권한은
+        activeTab·scripting·storage 세 개뿐이고 사이트 접근 권한(host_permissions)이 없습니다. Pro를
+        열면 유일한 요청은 Dodo Payments로 보내는 라이선스 키 확인입니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>정직한 한계</h3>
+      <p>
+        Keepa 차트, BSR 판매량 추정, 매출·트래픽 추정, IP·판매 제한 검사, 대량 스캔은 없습니다.
+        이 버전은 Amazon.com(US)과 Amazon.co.jp(JP) 상품 페이지만 지원하며 UK·DE는 지원하지 않습니다.
+        값을 읽지 못하면 추측하지 않고 읽지 못했다고 알려 줍니다.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="how-ko"><span class="num">2.</span>사용 방법</h2>
+  <ol class="steps">
+    <li>Amazon Sourcing Doctor를 Chrome에 추가합니다 — 무료, 계정과 카드가 필요 없습니다.</li>
+    <li>Amazon.com 또는 Amazon.co.jp 상품 페이지에서 아이콘을 누르고
+      <em>이 상품 진단하기</em>를 실행합니다. 결과가 팝업과 페이지 위 카드로 나옵니다.</li>
+    <li>또는 <em>수수료 계산기</em> 탭에서 직접 상품을 계산합니다 — 무제한, 무료.</li>
+    <li>Pro라면 상품을 소싱 기록장에 저장하고 태그·메모를 붙인 뒤, 필요할 때 CSV로 내보냅니다.</li>
+  </ol>
+
+  <h2 class="sec" id="pricing-ko"><span class="num">3.</span>가격</h2>
+  <div class="table-scroll">
+    <table class="price">
+      <caption class="ko" style="caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:8px">
+        가격은 미국 달러 기준입니다. 전 세계 아마존 셀러 대상.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">&nbsp;</th>
+          <th scope="col">무료</th>
+          <th scope="col" class="pro">Pro — 월간</th>
+          <th scope="col" class="pro">Pro — 연간</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">가격</th>
+          <td><span class="amount">$0</span><span class="per">무료판</span></td>
+          <td class="pro"><span class="amount">$9.99</span><span class="per">매달 청구</span></td>
+          <td class="pro"><span class="amount">$59</span><span class="per">매년 청구</span></td>
+        </tr>
+        <tr>
+          <th scope="row">수수료 계산기</th>
+          <td>무제한</td>
+          <td class="pro">무제한</td>
+          <td class="pro">무제한</td>
+        </tr>
+        <tr>
+          <th scope="row">상품 페이지 진단 + 페이지 위 카드</th>
+          <td>하루 3회 (다음 날 현지 시각에 초기화)</td>
+          <td class="pro">무제한</td>
+          <td class="pro">무제한</td>
+        </tr>
+        <tr>
+          <th scope="row">한국·일본 셀러 모드, USD·KRW·JPY</th>
+          <td>포함</td>
+          <td class="pro">포함</td>
+          <td class="pro">포함</td>
+        </tr>
+        <tr>
+          <th scope="row">Pro 소싱 기록장<br><span style="font-weight:400;color:var(--muted);font-size:.85em">태그·메모·CSV 내보내기</span></th>
+          <td>—</td>
+          <td class="pro">포함</td>
+          <td class="pro">포함</td>
+        </tr>
+        <tr>
+          <th scope="row">라이선스</th>
+          <td>—</td>
+          <td class="pro">키 하나로 쓰는 모든 브라우저에서 사용 — 기기 수 제한·기기 지문 없음</td>
+          <td class="pro">키 하나로 쓰는 모든 브라우저에서 사용 — 기기 수 제한·기기 지문 없음</td>
+        </tr>
+        <tr>
+          <th scope="row">업데이트·지원</th>
+          <td>무료 · 이메일</td>
+          <td class="pro">구독 기간 중 · 이메일</td>
+          <td class="pro">구독 기간 중 · 이메일</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tablenote">
+    수수료 계산기는 누구에게나 무료·무제한이고 Pro가 이를 빼앗지 않습니다. Pro는 진단을 무제한으로
+    하고 소싱 기록장을 더합니다. 평생권은 없습니다. 연간 요금제 $59는 월간 12개월 $119.88보다
+    $60.88 저렴합니다.
+  </p>
+
+  <h3 style="font-size:1rem;margin:30px 0 8px">Pro를 사는 방법</h3>
+  <p style="margin:0 0 10px">
+    Pro가 열리면 기록 판매자인 <strong>Dodo Payments</strong>가 판매합니다. Dodo Payments가 결제,
+    영수증, 판매세, 환불을 처리하고 결제 직후 라이선스 키와 영수증을 메일로 보냅니다. 받은 키를
+    확장프로그램의 Pro 탭에 붙여넣으면 Pro가 열립니다.
+  </p>
+  <div class="callout warn">
+    <p>
+      <strong>Pro는 아직 판매하지 않습니다.</strong> 크롬 웹 스토어에 제출하는 버전은 무료판 0.1.0
+      이며, 이 빌드에는 Pro 결제가 연결되어 있지 않습니다. 위 Pro 가격은 예정 가격이고, 이후
+      업데이트에서 결제가 열리기 전까지는 아무 금액도 청구되지 않습니다.
+    </p>
+    <p>
+      Pro가 열리면 알림을 받고 싶으시면 원하는 요금제($9.99/월 또는 $59/년)를 적어
+      <a href="mailto:capostudio.biz@gmail.com?subject=Amazon%20Sourcing%20Doctor%20Pro%20%EC%98%A4%ED%94%88%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD">capostudio.biz@gmail.com</a>으로
+      보내 주세요. 열리면 답장드립니다.
+    </p>
+  </div>
+
+  <h2 class="sec" id="delivery-ko"><span class="num">4.</span>제공 방식 — 디지털 제품, 배송 없음</h2>
+  <div class="callout">
+    <p>
+      Amazon Sourcing Doctor는 소프트웨어입니다. <strong>배송되는 물건이 없고 배송비도 없습니다.</strong>
+    </p>
+    <p>
+      <strong>무료판:</strong> 즉시 이용. 크롬 웹 스토어에서 설치하면 바로 동작하며 키를 기다릴 필요가
+      없습니다.
+    </p>
+    <p>
+      <strong>Pro판:</strong> 결제가 열린 뒤에는 결제가 성공하는 즉시 Dodo Payments가 라이선스 키와
+      영수증을 메일로 보내며 보통 1분 안에 도착합니다. 받은 키를 확장프로그램의 Pro 탭에 입력하면
+      Pro가 열립니다. 메일이 오지 않으면 알려 주시면 재발송하거나 Dodo Payments 고객 포털에서 찾을
+      수 있게 도와드립니다.
+    </p>
+  </div>
+
+  <h2 class="sec" id="policies-ko"><span class="num">5.</span>약관·환불·개인정보</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><a href="terms.html">이용약관</a></h3>
+      <p>받는 라이선스, 할 수 있는 일과 없는 일, 책임의 한계를 정합니다.</p>
+    </div>
+    <div class="card">
+      <h3><a href="refund-policy.html">환불·취소 정책</a></h3>
+      <p>14일 환불, 요청 방법, Pro 구독 취소 방법을 안내합니다.</p>
+    </div>
+    <div class="card">
+      <h3><a href="privacy-policy.html">개인정보처리방침</a></h3>
+      <p>확장프로그램이 읽는 값, 브라우저에 남는 것, 기기 밖으로 나가는 유일한 라이선스 확인을 설명합니다.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="support-ko"><span class="num">6.</span>연락처</h2>
+  <p>
+    이메일 <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> — 질문, 라이선스 문제,
+    환불, 오류 제보를 모두 같은 주소로 받습니다. 영업일(월~금, 한국 시간) 기준 이틀 안에 답장합니다.
+  </p>
+
+  <h2 class="sec" id="about-ko"><span class="num">7.</span>만든 사람</h2>
+  <p>
+    Amazon Sourcing Doctor는 대한민국에서 활동하는 개인 판매자 Sunguk Ji(상호 CapoStudioGoods)가
+    게시합니다.
+  </p>
+  <p style="font-size:.88rem;color:var(--muted)">
+    Amazon Sourcing Doctor는 독립 도구입니다. Amazon.com, Inc.와 제휴·보증·후원 관계가 없습니다. 이
+    이름은 이 확장프로그램이 아마존 상품 페이지와 함께 동작함을 나타내기 위해서만 사용했습니다.
+    “Amazon”, “Amazon.com”, “Amazon.co.jp”, “Fulfillment by Amazon”은 Amazon.com, Inc. 또는 그
+    계열사의 상표입니다. 이 확장프로그램은 Google 제품이 아니며 Chrome은 Google LLC의 상표입니다.
+    수수료 수치는 앱에 표시된 확인일 기준 아마존 공개 수수료 페이지를 바탕으로 하며 바뀔 수 있습니다.
+    셀러 센트럴의 수수료 미리보기로 항상 확인하시기 바랍니다. 관세·부가세는 사용자가 입력한 세율에
+    따른 계산이며 세무 상담이 아닙니다.
+  </p>
+
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <strong>Amazon Sourcing Doctor</strong> ·
+      <span class="en">Product &amp; pricing · Version 0.1.0 · Last updated 21 December 2026</span>
+      <span class="ko">제품·가격 · 0.1.0 · 2026년 12월 21일 최종 갱신</span>
+    </p>
+    <p>
+      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea).</span>
+      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국).</span>
+    </p>
+    <nav aria-label="Footer">
+      <a href="index.html"><span class="en">Product &amp; pricing</span><span class="ko">제품·가격</span></a>
+      <a href="terms.html"><span class="en">Terms of Service</span><span class="ko">이용약관</span></a>
+      <a href="refund-policy.html"><span class="en">Refund &amp; Cancellation Policy</span><span class="ko">환불·취소 정책</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy Policy</span><span class="ko">개인정보처리방침</span></a>
+      <a href="mailto:capostudio.biz@gmail.com"><span class="en">Contact</span><span class="ko">문의</span></a>
+    </nav>
+    <p>
+      <span class="en">Not affiliated with, endorsed by or sponsored by Amazon.com, Inc.</span>
+      <span class="ko">Amazon.com, Inc.와 제휴·보증·후원 관계가 없습니다.</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.switch button');
+  var titles = {
+    en: 'Amazon Sourcing Doctor — FBA & FBM profit, ROI and max buy price on the Amazon product page',
+    ko: 'Amazon Sourcing Doctor — 아마존 상품 페이지에서 FBA/FBM 수익·ROI·최대매입가 계산'
+  };
+  function show(lang) {
+    if (lang !== 'ko') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    document.title = titles[lang];
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
+  }
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
+  });
+  var hash = (location.hash || '').replace('#', '').toLowerCase();
+  var initial = (hash === 'ko' || hash.indexOf('ko-') === 0 || /-ko$/.test(hash)) ? 'ko'
+    : (hash === 'en' || hash.indexOf('en-') === 0 || /-en$/.test(hash)) ? 'en'
+    : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  show(initial);
+  if (hash && hash !== 'en' && hash !== 'ko') {
+    var target = document.getElementById(hash);
+    if (target) target.scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>

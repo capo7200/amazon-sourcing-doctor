@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Amazon Sourcing Doctor</title>
+<meta name="description" content="Privacy policy for the Amazon Sourcing Doctor Chrome extension. The calculator and page reader run in your browser only. The only data that can leave your device is a Pro licence key, sent to Dodo Payments to check it.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://capo7200.github.io/amazon-sourcing-doctor/privacy-policy.html">
+<link rel="icon" href="icon48.png" type="image/png">
+<style>
+  :root{
+    --ink:#15181c; --muted:#5b6570; --line:#e3e7ec; --bg:#ffffff;
+    --panel:#f6f8fa; --accent:#0f766e; --accent-ink:#0b5b55; --accent-bg:#eaf6f4;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --warn-line:#f0d9a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8ecf1; --muted:#a3adb9; --line:#2a3038; --bg:#12161b;
+      --panel:#181d24; --accent:#4fd1c5; --accent-ink:#7ee0d6; --accent-bg:#132724;
+      --warn:#f0c674; --warn-bg:#241f14; --warn-line:#4a3d1d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+      "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    word-break:keep-all;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink)}
+  html[data-lang="en"] .ko, html[data-lang="ko"] .en{display:none !important}
+
+  header.site{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:28px;height:28px;border-radius:7px;display:block}
+  .brand b{font-size:.98rem;letter-spacing:-.01em}
+  nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+  nav.links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+  .switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 13px;cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+
+  .page-head{padding:34px 0 4px}
+  .page-head h1{font-size:1.6rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  p.meta{margin:0;color:var(--muted);font-size:.88rem}
+  p.meta span+span::before{content:"·";margin:0 .5em}
+
+  nav.toc{margin:26px 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  nav.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+  nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:26px;font-size:.92rem}
+  nav.toc li{margin:2px 0;break-inside:avoid}
+  nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{border-bottom-color:var(--accent)}
+
+  article{padding-bottom:20px}
+  article h2{font-size:1.04rem;margin:32px 0 8px;letter-spacing:-.01em}
+  article h2 .num{display:inline-block;min-width:1.7em;color:var(--accent);font-variant-numeric:tabular-nums}
+  article h3{font-size:.94rem;margin:18px 0 5px}
+  p,ul,ol{margin:0 0 12px}
+  ul,ol{padding-left:1.25em}
+  li{margin:4px 0}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);
+    border-radius:8px;padding:12px 16px;margin:16px 0;font-size:.93rem}
+  .callout p{margin:0 0 8px}
+  .callout p:last-child{margin:0}
+  .callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+  .kv{border:1px solid var(--line);border-radius:10px;padding:2px 16px;margin:14px 0}
+  .kv dl{display:grid;grid-template-columns:11em 1fr;gap:6px 14px;margin:14px 0}
+  .kv dt{color:var(--muted);font-size:.88rem}
+  .kv dd{margin:0;font-size:.93rem}
+  code{font:.9em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .top{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--muted);text-decoration:none}
+  .top:hover{color:var(--accent)}
+
+  footer.site{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;color:var(--muted);
+    font-size:.86rem;margin-top:44px}
+  footer.site p{margin:0 0 6px}
+  footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 10px;font-size:.86rem}
+  footer.site a{color:var(--accent-ink)}
+
+  @media (max-width:600px){
+    nav.toc ol{columns:1}
+    .kv dl{grid-template-columns:1fr;gap:2px 0}
+    .kv dt{margin-top:8px}
+    .page-head h1{font-size:1.3rem}
+    nav.links{order:3;width:100%;gap:14px;font-size:.86rem}
+  }
+  @media print{
+    .switch{display:none}
+    body{background:#fff;color:#000;font-size:11pt}
+    header.site,footer.site{background:#fff}
+    article h2{page-break-after:avoid}
+    a{color:#000;text-decoration:underline}
+  }
+</style>
+</head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <img src="icon48.png" alt="" width="28" height="28">
+      <b>Amazon Sourcing Doctor</b>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="index.html"><span class="en">Product</span><span class="ko">제품</span></a>
+      <a href="terms.html"><span class="en">Terms</span><span class="ko">이용약관</span></a>
+      <a href="refund-policy.html"><span class="en">Refunds</span><span class="ko">환불</span></a>
+      <a href="privacy-policy.html" aria-current="page"><span class="en">Privacy</span><span class="ko">개인정보</span></a>
+    </nav>
+    <div class="switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="en" lang="en">
+
+  <div class="page-head">
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <span>Amazon Sourcing Doctor · Chrome extension</span>
+      <span>Version 0.1.0 (free edition)</span>
+      <span>Effective and last updated 21 December 2026</span>
+    </p>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>Short version:</strong> Amazon Sourcing Doctor reads the Amazon product page you are
+      looking at, on your own device, and calculates FBA/FBM fees, profit, ROI and max buy price.
+      That page content is never uploaded, stored on a server or shared. There is no account and no
+      analytics. In the current <strong>0.1.0</strong> build the extension makes <strong>no network
+      request at all</strong>. When Pro licences are switched on in a later update, the only data that
+      leaves your device will be your licence key, sent over HTTPS to Dodo Payments to check it.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#p1">Summary</a></li>
+      <li><a href="#p2">Who we are</a></li>
+      <li><a href="#p3">What the extension processes</a></li>
+      <li><a href="#p4">What it does not do</a></li>
+      <li><a href="#p5">Payments and orders</a></li>
+      <li><a href="#p6">Legal basis</a></li>
+      <li><a href="#p7">Third-party services</a></li>
+      <li><a href="#p8">Retention and deletion</a></li>
+      <li><a href="#p9">Security</a></li>
+      <li><a href="#p10">Children</a></li>
+      <li><a href="#p11">International transfers</a></li>
+      <li><a href="#p12">Your choices and rights</a></li>
+      <li><a href="#p13">Changes to this policy</a></li>
+      <li><a href="#p14">Contact</a></li>
+      <li><a href="#p15">Trademarks</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="p1"><span class="num">1.</span>Summary</h2>
+    <p>
+      Amazon Sourcing Doctor (“the extension”, “we”, “us”) is a Chrome extension that calculates
+      Amazon FBA/FBM fees, net payout, net profit, ROI, break-even and max buy price from the
+      product page you are viewing and from figures you type in. It is built to work inside your
+      browser. We do not operate a server of our own, we do not have user accounts, and we do not
+      collect, sell or share your personal data.
+    </p>
+
+    <h2 id="p2"><span class="num">2.</span>Who we are</h2>
+    <p>
+      The extension is published by <strong>Sunguk Ji</strong>, trading as
+      <strong>CapoStudioGoods</strong> (CapoStudio), an independent seller in the Republic of Korea.
+      For any privacy question or request, write to
+      <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>. We answer within two
+      business days.
+    </p>
+
+    <h2 id="p3"><span class="num">3.</span>What the extension processes</h2>
+
+    <h3>3.1 Page content you ask it to diagnose — processed locally, never sent</h3>
+    <p>
+      When you click the toolbar icon on an Amazon product page (an address of the form
+      <code>amazon.com/…/dp/…</code> or <code>amazon.co.jp/…/dp/…</code>) and press
+      “Diagnose this product”, the extension injects a read-only script into that one tab. The
+      script reads only values the page already displays:
+    </p>
+    <ul>
+      <li>the page URL and the ASIN (product identifier);</li>
+      <li>the product title;</li>
+      <li>the displayed price and its currency, and the list price if shown;</li>
+      <li>the breadcrumb category shown on the page;</li>
+      <li>the seller (“Sold by”) and shipper (“Ships from”) shown in the buy box, and whether the
+        page indicates fulfilment by Amazon (FBA);</li>
+      <li>the average rating and the number of ratings or reviews shown on the page;</li>
+      <li>the availability text shown on the page.</li>
+    </ul>
+    <p>
+      These values are used for one purpose: to calculate and display your diagnosis result in the
+      extension popup and in the small on-page card you asked for. They are not uploaded, not
+      transmitted to us or to anyone else, and not saved to storage unless you press “Save” in the
+      Pro sourcing log. The popup result disappears when the popup closes or is replaced.
+    </p>
+
+    <h3>3.2 What is stored in your browser</h3>
+    <p>
+      The extension stores the following in <code>chrome.storage.local</code> on your own device:
+    </p>
+    <ul>
+      <li><strong>Your settings — under the key <code>asd.settings</code>:</strong> interface
+        language (Korean/English), display currency (USD/KRW/JPY), marketplace (US/JP), seller mode
+        (US/KR/JP), your reference exchange rates (KRW per USD, JPY per USD), your calculator inputs
+        (sale price, buyer-paid shipping, purchase cost, forwarding/international shipping, prep and
+        labeling, other cost, advertising %, returns %, target ROI, FBA weight/size tier, FBA fee
+        override, FBM shipping cost, duty and import VAT rates and options) and the free-diagnosis
+        counter for the current day (date and number used).</li>
+      <li><strong>Your sourcing log — under the key <code>asd.log</code>:</strong> the products you
+        choose to save with a tag (Good / Hold / Pass) and a note — product title, ASIN, URL,
+        marketplace, category, seller, the calculated numbers, tag, note and timestamp. This log is a
+        feature of the Pro edition.</li>
+      <li><strong>Your licence — under the key <code>asd.license_instance</code>:</strong> the Pro
+        licence key you enter, the device instance ID Dodo Payments issues for this browser, and the
+        result of the last licence check. This is stored only if you enter a licence key.</li>
+    </ul>
+    <p>
+      This storage is local to your browser profile and is not synchronised across devices
+      (<code>chrome.storage.local</code>, not <code>storage.sync</code>). We cannot access it. It stays
+      in your browser until you change or clear it, or uninstall the extension.
+    </p>
+
+    <h3>3.3 Network requests — current version (0.1.0): none</h3>
+    <p>
+      Version 0.1.0, the free edition on the Chrome Web Store, makes <strong>no network
+      requests</strong>. There is no analytics, no telemetry, no crash reporting, no advertising, no
+      remote code and no live payment or licence check. Pro checkout is not connected in this build,
+      so the extension never contacts a payment server either. That build is not tied to any server
+      of ours.
+    </p>
+
+    <h3>3.4 Network requests — when Pro is enabled: the licence check only</h3>
+    <p>
+      When a later version switches on Pro licences, the extension will make exactly one kind of
+      network request: when you enter a licence key, reopen the extension with a key already stored,
+      or remove a key, the key is sent over HTTPS to <strong>Dodo Payments</strong>, our payment
+      provider, to activate, validate or deactivate it. The first time a key is entered it goes to
+      <code>live.dodopayments.com/licenses/activate</code>; later checks go to
+      <code>live.dodopayments.com/licenses/validate</code>; removing a key goes to
+      <code>live.dodopayments.com/licenses/deactivate</code>. The request contains only:
+    </p>
+    <ul>
+      <li>the licence key you entered;</li>
+      <li>the Dodo Payments product it belongs to;</li>
+      <li>the device instance ID Dodo Payments issues for this browser on activation
+        (<code>license_key_instance_id</code>), so that a key is activated once and only checked
+        afterwards — it is a random ID, tied to the activation and not to your device hardware.</li>
+    </ul>
+    <p>
+      The answer tells the extension whether the key is active and which plan it is. That answer is
+      stored locally, as described above. The request does <strong>not</strong> contain any page
+      content, ASIN, price, sourcing log entry, calculator input, browsing history, your name, your
+      email address or your payment details. Nothing about what you diagnose ever leaves your
+      device, with or without a licence.
+    </p>
+    <div class="callout">
+      <p>
+        If you never buy or enter a licence key, the extension never contacts any server.
+      </p>
+      <p>
+        These licence addresses are Dodo Payments' public API and allow a call from the extension, so
+        the extension does <strong>not</strong> ask for access to any website: there is no
+        <code>host_permissions</code> entry in the manifest.
+      </p>
+    </div>
+
+    <h2 id="p4"><span class="num">4.</span>What it does not do</h2>
+    <ul>
+      <li>It does not collect personal information from you: no name, email address, postal address,
+        phone number or payment card data.</li>
+      <li>It does not use cookies, analytics, fingerprinting, tracking pixels or advertising.</li>
+      <li>It does not sell, rent or share data with data brokers or any other third party.</li>
+      <li>It does not load or execute remote code; every line of code it runs is inside the installed
+        package.</li>
+      <li>It does not watch websites in the background. It reads a page only when you click the
+        extension icon, through <code>activeTab</code>.</li>
+      <li>It does not read pages other than the Amazon product page you are on, and it does not
+        automate any action on Amazon: no clicking, no buying, no messaging, no bulk scanning of
+        search results or storefronts.</li>
+      <li>It does not estimate sales, revenue, rank (BSR) or traffic, and it does not create data
+        about your seller account.</li>
+      <li>It does not connect to Amazon's API or your Amazon Seller Central account.</li>
+    </ul>
+    <p>The extension requests these permissions, each with one purpose:</p>
+    <div class="kv">
+      <dl>
+        <dt><code>activeTab</code></dt>
+        <dd>Read the Amazon product tab you are looking at, only after you click the extension icon.</dd>
+        <dt><code>scripting</code></dt>
+        <dd>Inject the bundled, read-only page reader into that tab and show the on-page card you
+          asked for. No background injection.</dd>
+        <dt><code>storage</code></dt>
+        <dd>Keep your settings, daily free-diagnosis count, sourcing log and licence key in your own
+          browser.</dd>
+        <dt>Site access (<code>host_permissions</code>)</dt>
+        <dd>None. The extension does not ask for access to any website. The licence check in 3.4
+          works because Dodo Payments' licence addresses are public and accept the call; if that ever
+          changed, the extension would have to declare access first and this policy would be updated
+          before such a version shipped.</dd>
+      </dl>
+    </div>
+
+    <h2 id="p5"><span class="num">5.</span>Payments and orders</h2>
+    <p>
+      Pro licences are sold by <strong>Dodo Payments</strong> as the merchant of record. When you buy,
+      you give your details to Dodo Payments, not to the extension. Dodo Payments collects your name,
+      email address, billing address, payment details and any tax information it needs, and handles
+      the payment, the invoice and any refund under its own privacy policy.
+    </p>
+    <p>
+      We receive the order information a seller normally sees in Dodo Payments' dashboard — the email
+      address you paid with, an order and payment ID, the product, the amount, the currency, your
+      country and the licence key issued — so that we can answer support questions, resend a lost key
+      and issue refunds.
+    </p>
+    <ul>
+      <li>We never see or store your full card number or your card's security code.</li>
+      <li>We do not use your email address for marketing. We write to you only about your order or a
+        support request you started.</li>
+      <li>Dodo Payments' privacy policy: <a href="https://dodopayments.com/privacy-policy" rel="noopener">dodopayments.com/privacy-policy</a>.</li>
+    </ul>
+
+    <h2 id="p6"><span class="num">6.</span>Legal basis</h2>
+    <p>
+      Where applicable law (for example the EU GDPR or the Korean Personal Information Protection Act)
+      requires a legal basis, we rely on your request when you ask for a diagnosis, a calculation or a
+      licence check; on the contract between us when you buy a licence; and on our legitimate interest
+      in providing a tool that processes data on your own device. We do not profile you and we do not
+      make automated decisions about you.
+    </p>
+
+    <h2 id="p7"><span class="num">7.</span>Third-party services</h2>
+    <p>
+      The extension uses two third-party services, and no others:
+    </p>
+    <ul>
+      <li><strong>Google Chrome Web Store</strong> distributes the extension; the store listing and the
+        installation are provided by Google under Google's privacy policy.</li>
+      <li><strong>Dodo Payments</strong> sells and bills Pro licences and answers the licence check in
+        3.4.</li>
+    </ul>
+    <p>
+      There is no other SDK, analytics provider, advertising network or data broker in the extension,
+      and it contacts no other server.
+    </p>
+
+    <h2 id="p8"><span class="num">8.</span>Retention and deletion</h2>
+    <ul>
+      <li><strong>Page content read for a diagnosis:</strong> not retained anywhere unless you press
+        “Save” in the sourcing log, in which case the saved entry stays in your browser's local
+        storage.</li>
+      <li><strong>Settings, sourcing log, daily counter, licence key and its check result:</strong>
+        kept in your browser's local storage until you delete the entries, change them, clear the
+        extension's data, or uninstall the extension.</li>
+      <li><strong>Order records:</strong> kept by Dodo Payments as merchant of record under its own
+        policy, and by us for as long as Korean tax and accounting law requires (five years for
+        transaction records).</li>
+      <li><strong>Support email:</strong> deleted within twelve months after the conversation ends,
+        unless it is part of an order record we must keep.</li>
+    </ul>
+    <p>
+      We hold no copy of your diagnosis or log data on any server, so there is nothing for us to
+      delete on your behalf. Uninstalling the extension or clearing its data in Chrome removes
+      everything it stored.
+    </p>
+
+    <h2 id="p9"><span class="num">9.</span>Security</h2>
+    <p>
+      The small amount of data the extension keeps stays in Chrome's local extension storage on your
+      device, protected by your browser profile and your device's security. The licence check travels
+      over HTTPS and carries only the key and the activation instance ID. Because we hold no user
+      database and the extension sends no page content anywhere, there is no server of ours holding
+      your diagnosis data to breach.
+    </p>
+
+    <h2 id="p10"><span class="num">10.</span>Children</h2>
+    <p>
+      The extension is intended for online sellers and is not directed to children under 13 (or the
+      minimum age required in your country). We do not knowingly collect data from children.
+    </p>
+
+    <h2 id="p11"><span class="num">11.</span>International transfers</h2>
+    <p>
+      Page content and diagnosis results are never transferred anywhere. A licence check is sent to
+      Dodo Payments, which processes it on servers outside the Republic of Korea under its own
+      safeguards. Payment and order data you give Dodo Payments at checkout is transferred to Dodo
+      Payments in the same way.
+    </p>
+
+    <h2 id="p12"><span class="num">12.</span>Your choices and rights</h2>
+    <p>You can:</p>
+    <ul>
+      <li>change your language, currency, marketplace and calculator settings inside the extension;</li>
+      <li>delete individual log entries or press “Remove key” in the Pro tab;</li>
+      <li>clear the extension's local data from Chrome's extension settings, or uninstall the
+        extension, which deletes everything it stored — including any licence key;</li>
+      <li>ask us for a copy of the order and support information we hold about you, ask us to correct
+        it, or ask us to delete it where we are not required to keep it;</li>
+      <li>write to <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> with any
+        question or request about privacy.</li>
+    </ul>
+    <p>
+      Depending on where you live, you may have rights of access, correction, deletion, restriction of
+      processing, portability or objection, and the right to complain to your data protection authority
+      (in Korea, the Personal Information Protection Commission). Because we do not hold your
+      diagnosis or log data, we will usually point you to the browser controls that delete it locally.
+    </p>
+
+    <h2 id="p13"><span class="num">13.</span>Changes to this policy</h2>
+    <p>
+      We may update this policy when the extension changes. The new version is posted at this address
+      and the “Last updated” date is changed. Material changes will be disclosed in the extension's
+      store listing and, where appropriate, inside the extension before they take effect.
+    </p>
+    <p>
+      This policy describes the 0.1.0 free edition on the Chrome Web Store, which makes no network
+      request, and the licence check that will apply when Pro is switched on in a later update, as
+      described in 3.4. Before a version that contacts Dodo Payments is published, this page will be
+      updated to name that version.
+    </p>
+
+    <h2 id="p14"><span class="num">14.</span>Contact</h2>
+    <p>
+      Email: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a><br>
+      Publisher: Sunguk Ji · CapoStudioGoods · Republic of Korea
+    </p>
+
+    <h2 id="p15"><span class="num">15.</span>Trademarks</h2>
+    <p>
+      Amazon Sourcing Doctor is an independent tool. It is not affiliated with, endorsed by or
+      sponsored by Amazon.com, Inc. The name is used only to indicate that the extension works with
+      Amazon product pages. “Amazon”, “Amazon.com”, “Amazon.co.jp” and “Fulfillment by Amazon” are
+      trademarks of Amazon.com, Inc. or its affiliates. The extension is not a Google product; Chrome
+      is a trademark of Google LLC.
+    </p>
+
+    <a class="top" href="#top">↑ Back to top</a>
+  </article>
+
+</div>
+
+<!-- ==================== 한국어 ==================== -->
+<div class="ko" lang="ko">
+
+  <div class="page-head">
+    <h1>개인정보처리방침</h1>
+    <p class="meta">
+      <span>Amazon Sourcing Doctor · 크롬 확장프로그램</span>
+      <span>0.1.0(무료판)</span>
+      <span>2026년 12월 21일 시행·최종 갱신</span>
+    </p>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>요약:</strong> Amazon Sourcing Doctor는 지금 보고 있는 아마존 상품 페이지를 사용자
+      기기 안에서 읽어 FBA/FBM 수수료, 순이익, ROI, 최대매입가를 계산합니다. 그 페이지 내용은
+      업로드되지 않고 서버에 저장되지 않으며 누구에게도 전달되지 않습니다. 계정도 분석 도구도
+      없습니다. 현재 <strong>0.1.0</strong> 빌드는 <strong>네트워크 요청을 전혀 하지 않습니다.</strong>
+      이후 업데이트에서 Pro 라이선스를 열면 기기 밖으로 나가는 정보는 사용자가 입력한 라이선스 키
+      하나이며, 유효한지 확인하기 위해 HTTPS로 Dodo Payments에 전송됩니다.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#q1">요약</a></li>
+      <li><a href="#q2">사업자 정보</a></li>
+      <li><a href="#q3">확장프로그램이 처리하는 정보</a></li>
+      <li><a href="#q4">하지 않는 일</a></li>
+      <li><a href="#q5">결제와 주문</a></li>
+      <li><a href="#q6">처리의 법적 근거</a></li>
+      <li><a href="#q7">제3자 서비스</a></li>
+      <li><a href="#q8">보관 및 삭제</a></li>
+      <li><a href="#q9">안전성</a></li>
+      <li><a href="#q10">아동</a></li>
+      <li><a href="#q11">국외 이전</a></li>
+      <li><a href="#q12">이용자의 선택과 권리</a></li>
+      <li><a href="#q13">방침 변경</a></li>
+      <li><a href="#q14">연락처</a></li>
+      <li><a href="#q15">상표</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="q1"><span class="num">1.</span>요약</h2>
+    <p>
+      Amazon Sourcing Doctor(이하 “확장프로그램”)는 보고 있는 아마존 상품 페이지와 사용자가 입력한
+      값으로 아마존 FBA/FBM 수수료, 실수령액, 순이익, ROI, 손익분기 판매가, 최대매입가를 계산하는
+      크롬 확장프로그램입니다. 브라우저 안에서만 동작하도록 만들었습니다. 저희는 자체 서버를
+      운영하지 않고 사용자 계정이 없으며, 개인정보를 수집·판매·공유하지 않습니다.
+    </p>
+
+    <h2 id="q2"><span class="num">2.</span>사업자 정보</h2>
+    <p>
+      이 확장프로그램은 대한민국에서 활동하는 개인 판매자 <strong>Sunguk Ji</strong>(상호
+      <strong>CapoStudioGoods</strong>)가 게시합니다. 개인정보에 관한 문의는
+      <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>으로 주시기 바랍니다.
+      영업일 기준 이틀 안에 답장합니다.
+    </p>
+
+    <h2 id="q3"><span class="num">3.</span>확장프로그램이 처리하는 정보</h2>
+
+    <h3>3.1 진단을 요청한 페이지 내용 — 기기 안에서 처리, 외부 전송 없음</h3>
+    <p>
+      사용자가 아마존 상품 페이지(<code>amazon.com/…/dp/…</code> 또는
+      <code>amazon.co.jp/…/dp/…</code> 주소)에서 툴바 아이콘을 누르고 “이 상품 진단하기”를
+      실행하면, 확장프로그램은 그 탭 하나에 읽기 전용 스크립트를 넣습니다. 스크립트는 페이지에
+      이미 표시된 값만 읽습니다.
+    </p>
+    <ul>
+      <li>페이지 URL과 ASIN(상품 식별자)</li>
+      <li>상품명</li>
+      <li>표시된 가격과 통화, 표시된 경우 정가</li>
+      <li>페이지에 표시된 카테고리(브레드크럼)</li>
+      <li>구매 영역에 표시된 판매자(“Sold by”)와 출고지(“Ships from”), 아마존 배송(FBA) 표시 여부</li>
+      <li>페이지에 표시된 평점과 리뷰·평가 수</li>
+      <li>페이지에 표시된 재고 문구</li>
+    </ul>
+    <p>
+      이 값은 확장프로그램 팝업과 사용자가 요청한 페이지 위 카드에 진단 결과를 계산·표시하는 한
+      가지 목적으로만 사용합니다. 업로드하지 않고, 저희나 제3자에게 전송하지 않으며, Pro 소싱
+      기록장에서 “저장”을 누르지 않는 한 저장소에도 저장하지 않습니다. 팝업 결과는 팝업을 닫거나
+      결과가 바뀌면 사라집니다.
+    </p>
+
+    <h3>3.2 브라우저에 저장되는 정보</h3>
+    <p>
+      확장프로그램은 다음을 사용자 기기의 <code>chrome.storage.local</code>에 저장합니다.
+    </p>
+    <ul>
+      <li><strong>설정 — <code>asd.settings</code> 키:</strong> 인터페이스 언어(한국어/영어), 표시
+        통화(USD/KRW/JPY), 마켓(US/JP), 셀러 모드(US/KR/JP), 참고 환율(원/달러, 엔/달러), 계산기
+        입력값(판매가, 구매자 배송비, 매입가, 배대지·국제배송비, 검수·라벨비, 기타 비용, 광고비 %,
+        반품 충당 %, 목표 ROI, FBA 중량·사이즈 구분, FBA 수수료 직접 입력, FBM 자체 배송비, 관세율·
+        수입 부가세율과 적용 선택), 당일 무료 진단 사용 횟수(날짜와 사용 수)</li>
+      <li><strong>소싱 기록장 — <code>asd.log</code> 키:</strong> 사용자가 태그(좋음/보류/버림)와
+        메모를 붙여 저장하기로 한 상품 — 상품명, ASIN, URL, 마켓, 카테고리, 판매자, 계산 숫자,
+        태그, 메모, 시각. Pro판 기능입니다.</li>
+      <li><strong>라이선스 — <code>asd.license_instance</code> 키:</strong> 사용자가 입력한 Pro
+        라이선스 키, Dodo Payments가 이 브라우저에 발급한 기기 인스턴스 ID, 마지막 라이선스 확인
+        결과. 라이선스 키를 입력한 경우에만 저장합니다.</li>
+    </ul>
+    <p>
+      이 저장소는 사용자 브라우저 프로필 안에만 있으며 기기 간에 동기화되지 않습니다
+      (<code>chrome.storage.local</code>, <code>storage.sync</code> 아님). 저희는 접근할 수
+      없습니다. 사용자가 변경·삭제하거나 확장프로그램을 제거할 때까지 브라우저에 남습니다.
+    </p>
+
+    <h3>3.3 네트워크 요청 — 현재 버전(0.1.0)은 없음</h3>
+    <p>
+      크롬 웹 스토어에 게시된 무료판 0.1.0은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong>
+      분석 도구, 원격 측정, 오류 보고, 광고, 원격 코드, 실시간 결제·라이선스 확인이 모두 없습니다.
+      이 빌드에서는 Pro 결제가 연결되어 있지 않아 결제 서버와도 통신하지 않으며, 저희 서버 주소도
+      들어 있지 않습니다.
+    </p>
+
+    <h3>3.4 네트워크 요청 — Pro를 열면 라이선스 확인 한 가지</h3>
+    <p>
+      이후 버전에서 Pro 라이선스를 열면, 확장프로그램은 한 종류의 네트워크 요청만 합니다. 라이선스
+      키를 입력할 때, 이미 저장된 키가 있는 상태로 확장프로그램을 열 때, 키를 제거할 때, 그 키를
+      활성화·검증·비활성화하기 위해 <strong>Dodo Payments</strong>로 HTTPS 전송합니다. 키를 처음
+      넣을 때는 <code>live.dodopayments.com/licenses/activate</code>, 이후 확인은
+      <code>live.dodopayments.com/licenses/validate</code>, 키 제거는
+      <code>live.dodopayments.com/licenses/deactivate</code>로 갑니다. 담기는 내용은 다음 세
+      가지뿐입니다.
+    </p>
+    <ul>
+      <li>사용자가 입력한 라이선스 키</li>
+      <li>그 키가 속한 Dodo Payments 상품</li>
+      <li>활성화할 때 Dodo Payments가 이 브라우저에 발급하는 기기 인스턴스 ID
+        (<code>license_key_instance_id</code>) — 키를 매번 다시 활성화하지 않고 확인만 하기 위한
+        무작위 ID이며, 기기 하드웨어와 연결되지 않습니다</li>
+    </ul>
+    <p>
+      응답은 키가 유효한지와 요금제를 알려 주며, 그 결과만 위 3.2와 같이 로컬에 저장합니다. 이
+      요청에는 페이지 내용, ASIN, 가격, 소싱 기록, 계산기 입력값, 방문 기록, 이름, 이메일 주소,
+      결제 정보가 <strong>들어가지 않습니다</strong>. 라이선스가 있든 없든, 사용자가 무엇을
+      진단하는지는 기기 밖으로 나가지 않습니다.
+    </p>
+    <div class="callout">
+      <p>
+        라이선스 키를 사거나 입력하지 않으면 확장프로그램은 어떤 서버와도 통신하지 않습니다.
+      </p>
+      <p>
+        이 라이선스 주소는 Dodo Payments의 공개 API이며 확장프로그램에서의 호출을 허용합니다.
+        그래서 확장프로그램은 어떤 웹사이트 접근도 요청하지 않습니다.
+        <code>manifest.json</code>에 <code>host_permissions</code>가 없습니다.
+      </p>
+    </div>
+
+    <h2 id="q4"><span class="num">4.</span>하지 않는 일</h2>
+    <ul>
+      <li>이름·이메일·주소·전화번호·결제 카드 정보 등 개인정보를 수집하지 않습니다.</li>
+      <li>쿠키, 분석 도구, 핑거프린팅, 추적 픽셀, 광고를 사용하지 않습니다.</li>
+      <li>데이터를 판매·대여하거나 데이터 브로커 등 제3자에게 제공하지 않습니다.</li>
+      <li>원격 코드를 불러오거나 실행하지 않습니다. 실행되는 모든 코드는 설치된 패키지 안에
+        있습니다.</li>
+      <li>백그라운드에서 웹사이트를 감시하지 않습니다. 페이지는 사용자가 아이콘을 누를 때
+        <code>activeTab</code>으로 그때만 읽습니다.</li>
+      <li>지금 보고 있는 아마존 상품 페이지 외의 페이지를 읽지 않고, 아마존에서 어떤 동작도
+        자동화하지 않습니다. 클릭·구매·메시지·검색 결과나 스토어프런트 대량 스캔이 없습니다.</li>
+      <li>판매량·매출·순위(BSR)·트래픽을 추정하지 않고, 셀러 계정에 대한 데이터를 만들지
+        않습니다.</li>
+      <li>아마존 API나 아마존 셀러 센트럴 계정에 연결하지 않습니다.</li>
+    </ul>
+    <p>요청하는 권한과 각각의 용도는 다음과 같습니다.</p>
+    <div class="kv">
+      <dl>
+        <dt><code>activeTab</code></dt>
+        <dd>아이콘을 누른 뒤 보고 있는 아마존 상품 탭을 읽습니다.</dd>
+        <dt><code>scripting</code></dt>
+        <dd>패키지에 포함된 읽기 전용 페이지 리더를 그 탭에 넣고, 요청한 페이지 위 카드를
+          표시합니다. 백그라운드 주입은 없습니다.</dd>
+        <dt><code>storage</code></dt>
+        <dd>설정, 당일 무료 진단 횟수, 소싱 기록장, 라이선스 키를 사용자 브라우저에 저장합니다.</dd>
+        <dt>사이트 접근 권한(<code>host_permissions</code>)</dt>
+        <dd>없음. 어떤 웹사이트 접근도 요청하지 않습니다. 3.4의 라이선스 확인은 Dodo Payments의
+          라이선스 주소가 공개되어 있고 호출을 허용하기 때문에 동작합니다. 그 상황이 바뀌면
+          확장프로그램이 먼저 접근 권한을 선언해야 하며, 그 버전을 내보내기 전에 이 방침을 먼저
+          고칩니다.</dd>
+      </dl>
+    </div>
+
+    <h2 id="q5"><span class="num">5.</span>결제와 주문</h2>
+    <p>
+      Pro 라이선스는 기록 판매자인 <strong>Dodo Payments</strong>가 판매합니다. 구매할 때 입력한
+      정보는 확장프로그램이 아니라 Dodo Payments에 전달됩니다. Dodo Payments는 이름, 이메일 주소,
+      청구지 주소, 결제 정보, 필요한 세금 정보를 수집하고, 결제·인보이스·환불을 자체
+      개인정보처리방침에 따라 처리합니다.
+    </p>
+    <p>
+      저희는 Dodo Payments 대시보드에서 판매자가 통상 확인하는 주문 정보 — 결제한 이메일 주소, 주문
+      및 결제 ID, 상품, 금액, 통화, 국가, 발급된 라이선스 키 — 를 받습니다. 문의 응대, 키 재발송,
+      환불 처리에만 씁니다.
+    </p>
+    <ul>
+      <li>카드 번호 전체나 보안 코드는 보지도 저장하지도 않습니다.</li>
+      <li>이메일 주소를 마케팅에 쓰지 않습니다. 주문이나 이용자가 시작한 문의에 대해서만
+        연락합니다.</li>
+      <li>Dodo Payments 개인정보처리방침: <a href="https://dodopayments.com/privacy-policy" rel="noopener">dodopayments.com/privacy-policy</a></li>
+    </ul>
+
+    <h2 id="q6"><span class="num">6.</span>처리의 법적 근거</h2>
+    <p>
+      EU GDPR, 한국 개인정보 보호법 등 관련 법령이 법적 근거를 요구하는 경우, 저희는 사용자가
+      진단·계산·라이선스 확인을 요청한 때의 그 요청, 라이선스를 구매할 때의 계약, 그리고 기기에서
+      로컬로 동작하는 도구를 제공하는 정당한 이익에 근거합니다. 사용자에 대한 프로파일링이나
+      자동화된 의사결정을 하지 않습니다.
+    </p>
+
+    <h2 id="q7"><span class="num">7.</span>제3자 서비스</h2>
+    <p>확장프로그램이 이용하는 제3자 서비스는 다음 둘뿐입니다.</p>
+    <ul>
+      <li><strong>Google 크롬 웹 스토어</strong> — 배포를 담당합니다. 스토어 리스팅과 설치는
+        Google이 Google의 개인정보처리방침에 따라 제공합니다.</li>
+      <li><strong>Dodo Payments</strong> — Pro 라이선스 판매·청구와 3.4의 라이선스 확인을
+        담당합니다.</li>
+    </ul>
+    <p>
+      그 밖의 SDK, 분석 업체, 광고 네트워크, 데이터 브로커는 없으며 다른 서버와 통신하지 않습니다.
+    </p>
+
+    <h2 id="q8"><span class="num">8.</span>보관 및 삭제</h2>
+    <ul>
+      <li><strong>진단을 위해 읽은 페이지 내용:</strong> 소싱 기록장에서 “저장”을 누르지 않는 한
+        어디에도 보관하지 않습니다. 저장한 항목은 브라우저 로컬 저장소에 남습니다.</li>
+      <li><strong>설정, 소싱 기록장, 당일 사용 횟수, 라이선스 키와 확인 결과:</strong> 사용자가
+        항목을 삭제하거나 설정을 바꾸거나 확장프로그램 데이터를 지우거나 확장프로그램을 제거할
+        때까지 브라우저 로컬 저장소에 남습니다.</li>
+      <li><strong>주문 기록:</strong> Dodo Payments가 기록 판매자로서 자체 방침에 따라 보관하고,
+        저희는 한국 세법·회계 관련 법령이 요구하는 기간(거래 기록 5년) 동안 보관합니다.</li>
+      <li><strong>문의 메일:</strong> 대화가 끝난 뒤 12개월 안에 삭제합니다. 보관 의무가 있는 주문
+        기록의 일부인 경우는 예외입니다.</li>
+    </ul>
+    <p>
+      저희는 진단·기록 데이터를 어떤 서버에도 보관하지 않으므로, 저희 쪽에서 대신 삭제할 데이터가
+      없습니다. 확장프로그램을 제거하거나 Chrome에서 데이터를 지우면 라이선스 키를 포함해 저장된
+      값이 모두 삭제됩니다.
+    </p>
+
+    <h2 id="q9"><span class="num">9.</span>안전성</h2>
+    <p>
+      확장프로그램이 보관하는 적은 양의 데이터는 사용자 기기의 Chrome 확장프로그램 로컬 저장소에
+      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 라이선스 확인은 HTTPS로 오가고 키와
+      활성화 인스턴스 ID만 담습니다. 저희가 사용자 데이터베이스를 보유하지 않고 진단 내용이
+      어디로도 전송되지 않으므로, 유출될 저희 서버에 진단 데이터가 없습니다.
+    </p>
+
+    <h2 id="q10"><span class="num">10.</span>아동</h2>
+    <p>
+      이 확장프로그램은 온라인 셀러를 위한 것이며 만 13세 미만(또는 거주 국가에서 요구하는 최소
+      연령 미만) 아동을 대상으로 하지 않습니다. 저희는 아동의 데이터를 고의로 수집하지 않습니다.
+    </p>
+
+    <h2 id="q11"><span class="num">11.</span>국외 이전</h2>
+    <p>
+      페이지 내용과 진단 결과는 어디로도 이전되지 않습니다. 라이선스 확인은 Dodo Payments로
+      전송되며, Dodo Payments는 자체 보호 조치에 따라 대한민국 밖 서버에서 처리합니다. 결제 화면에서
+      Dodo Payments에 제공한 결제·주문 정보도 같은 방식으로 이전됩니다.
+    </p>
+
+    <h2 id="q12"><span class="num">12.</span>이용자의 선택과 권리</h2>
+    <p>다음을 할 수 있습니다.</p>
+    <ul>
+      <li>확장프로그램 안에서 언어·통화·마켓·계산기 설정을 바꿀 수 있습니다.</li>
+      <li>소싱 기록장에서 항목을 하나씩 삭제하거나 Pro 탭에서 “키 제거”를 누를 수 있습니다.</li>
+      <li>Chrome 확장프로그램 설정에서 로컬 데이터를 지우거나 확장프로그램을 제거할 수 있습니다.
+        라이선스 키를 포함해 저장된 값이 모두 삭제됩니다.</li>
+      <li>저희가 보관하는 주문·문의 정보의 사본을 요청하거나, 정정을 요청하거나, 보관 의무가 없는
+        정보의 삭제를 요청할 수 있습니다.</li>
+      <li>개인정보에 관한 문의·요청을
+        <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>으로 보낼 수
+        있습니다.</li>
+    </ul>
+    <p>
+      거주 지역에 따라 열람·정정·삭제·처리 제한·이동·반대 권리가 있을 수 있고, 개인정보 보호
+      감독기관(한국은 개인정보보호위원회)에 진정할 수 있습니다. 저희는 진단·기록 데이터를 보유하지
+      않으므로, 로컬 데이터를 삭제하는 브라우저 기능을 안내해 드립니다.
+    </p>
+
+    <h2 id="q13"><span class="num">13.</span>방침 변경</h2>
+    <p>
+      확장프로그램이 바뀌면 이 방침을 갱신할 수 있습니다. 새 버전을 이 주소에 게시하고 “최종
+      갱신”을 바꿉니다. 중요한 변경은 시행 전에 스토어 리스팅과, 필요한 경우 확장프로그램 안에서
+      알립니다.
+    </p>
+    <p>
+      이 방침은 네트워크 요청을 하지 않는 크롬 웹 스토어의 무료판 0.1.0과, 이후 업데이트에서 Pro를
+      열 때 적용될 3.4의 라이선스 확인을 함께 설명합니다. Dodo Payments와 통신하는 버전을 게시하기
+      전에 이 페이지에서 해당 버전을 밝히도록 갱신합니다.
+    </p>
+
+    <h2 id="q14"><span class="num">14.</span>연락처</h2>
+    <p>
+      이메일: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a><br>
+      게시자: Sunguk Ji · CapoStudioGoods · 대한민국
+    </p>
+
+    <h2 id="q15"><span class="num">15.</span>상표</h2>
+    <p>
+      Amazon Sourcing Doctor는 독립 도구입니다. Amazon.com, Inc.와 제휴·보증·후원 관계가
+      없습니다. 이 이름은 이 확장프로그램이 아마존 상품 페이지와 함께 동작함을 나타내기 위해서만
+      사용했습니다. “Amazon”, “Amazon.com”, “Amazon.co.jp”, “Fulfillment by Amazon”은
+      Amazon.com, Inc. 또는 그 계열사의 상표입니다. 이 확장프로그램은 Google 제품이 아니며 Chrome은
+      Google LLC의 상표입니다.
+    </p>
+
+    <a class="top" href="#top">↑ 맨 위로</a>
+  </article>
+
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <strong>Amazon Sourcing Doctor</strong> ·
+      <span class="en">Privacy Policy · Version 0.1.0 · Last updated 21 December 2026</span>
+      <span class="ko">개인정보처리방침 · 0.1.0 · 2026년 12월 21일 최종 갱신</span>
+    </p>
+    <p>
+      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea). Pro payments, when enabled, are handled by Dodo Payments as merchant of record.</span>
+      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국). Pro 결제가 열되면 기록 판매자인 Dodo Payments가 처리합니다.</span>
+    </p>
+    <nav aria-label="Footer">
+      <a href="index.html"><span class="en">Product &amp; pricing</span><span class="ko">제품·가격</span></a>
+      <a href="terms.html"><span class="en">Terms of Service</span><span class="ko">이용약관</span></a>
+      <a href="refund-policy.html"><span class="en">Refund &amp; Cancellation Policy</span><span class="ko">환불·취소 정책</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy Policy</span><span class="ko">개인정보처리방침</span></a>
+      <a href="mailto:capostudio.biz@gmail.com"><span class="en">Contact</span><span class="ko">문의</span></a>
+    </nav>
+    <p>
+      <span class="en">This page is the privacy policy linked from the extension's Chrome Web Store listing.</span>
+      <span class="ko">이 페이지는 크롬 웹 스토어 리스팅에 연결되는 개인정보처리방침입니다.</span>
+    </p>
+    <p>
+      <span class="en">Not affiliated with, endorsed by or sponsored by Amazon.com, Inc.</span>
+      <span class="ko">Amazon.com, Inc.와 제휴·보증·후원 관계가 없습니다.</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.switch button');
+  var titles = {
+    en: 'Privacy Policy — Amazon Sourcing Doctor',
+    ko: '개인정보처리방침 — Amazon Sourcing Doctor'
+  };
+  function show(lang) {
+    if (lang !== 'ko') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    document.title = titles[lang];
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
+  }
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
+  });
+  var hash = (location.hash || '').replace('#', '').toLowerCase();
+  var initial = (hash === 'ko' || hash.indexOf('ko-') === 0 || /-ko$/.test(hash)) ? 'ko'
+    : (hash === 'en' || hash.indexOf('en-') === 0 || /-en$/.test(hash)) ? 'en'
+    : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  show(initial);
+  if (hash && hash !== 'en' && hash !== 'ko') {
+    var target = document.getElementById(hash);
+    if (target) target.scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>
