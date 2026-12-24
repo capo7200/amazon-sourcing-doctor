@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Sourcing Doctor for Amazon™</title>
-<meta name="description" content="Privacy policy for the Sourcing Doctor for Amazon™ Chrome extension. The calculator and page reader run in your browser only. The only data that can leave your device is a Pro licence key, sent to Dodo Payments to check it.">
+<meta name="description" content="Privacy policy for the Sourcing Doctor for Amazon™ Chrome extension. The calculator and page reader run in your browser only. The only data that can leave your device is a Pro licence key and its Dodo Payments licence instance ID, sent over HTTPS to check the licence.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://capo7200.github.io/amazon-sourcing-doctor/privacy-policy.html">
 <link rel="icon" href="icon48.png" type="image/png">
@@ -131,8 +131,8 @@
     <h1>Privacy Policy</h1>
     <p class="meta">
       <span>Sourcing Doctor for Amazon™ · Chrome extension</span>
-      <span>Version 0.1.0 (free edition)</span>
-      <span>Effective and last updated 21 December 2026</span>
+      <span>Versions 0.1.0 (free) and 0.2.0 (Pro)</span>
+      <span>Effective and last updated 24 December 2026</span>
     </p>
   </div>
 
@@ -141,9 +141,11 @@
       <strong>Short version:</strong> Sourcing Doctor for Amazon™ reads the Amazon product page you are
       looking at, on your own device, and calculates FBA/FBM fees, profit, ROI and max buy price.
       That page content is never uploaded, stored on a server or shared. There is no account and no
-      analytics. In the current <strong>0.1.0</strong> build the extension makes <strong>no network
-      request at all</strong>. When Pro licences are switched on in a later update, the only data that
-      leaves your device will be your licence key, sent over HTTPS to Dodo Payments to check it.
+      analytics. The free 0.1.0 build makes <strong>no network request at all</strong>. In version
+      0.2.0 the only data that leaves your device is your licence key, the device instance ID issued
+      by Dodo Payments and the fixed instance name “Chrome extension”, sent over HTTPS to Dodo
+      Payments to check the licence — and only when you enter, re-check or remove a key. If you
+      never enter a licence key, the extension never contacts any server.
     </p>
   </div>
 
@@ -221,56 +223,54 @@
     <ul>
       <li><strong>Your settings — under the key <code>asd.settings</code>:</strong> interface
         language (Korean/English), display currency (USD/KRW/JPY), marketplace (US/JP), seller mode
-        (US/KR/JP), your reference exchange rates (KRW per USD, JPY per USD), your calculator inputs
-        (sale price, buyer-paid shipping, purchase cost, forwarding/international shipping, prep and
-        labeling, other cost, advertising %, returns %, target ROI, FBA weight/size tier, FBA fee
-        override, FBM shipping cost, duty and import VAT rates and options) and the free-diagnosis
-        counter for the current day (date and number used).</li>
-      <li><strong>Your sourcing log — under the key <code>asd.log</code>:</strong> the products you
-        choose to save with a tag (Good / Hold / Pass) and a note — product title, ASIN, URL,
-        marketplace, category, seller, the calculated numbers, tag, note and timestamp. This log is a
-        feature of the Pro edition.</li>
-      <li><strong>Your licence — under the key <code>asd.license_instance</code>:</strong> the Pro
-        licence key you enter, the device instance ID Dodo Payments issues for this browser, and the
-        result of the last licence check. This is stored only if you enter a licence key.</li>
+        (US/KR/JP), your reference exchange rates, your calculator inputs, the free-diagnosis
+        counter for the current day (date and number used), and — in the Pro edition only — your
+        licence record (the licence key you entered, whether it is active, the plan, the last check
+        status, the Dodo licence instance ID, the Dodo product ID and the check time).</li>
+      <li><strong>Your sourcing log — under the key <code>asd.log</code> (Pro edition):</strong> the
+        products you choose to save with a tag (Good / Hold / Pass) and a note — product title,
+        ASIN, URL, marketplace, category, fulfillment, seller mode, the calculated numbers, tag, note
+        and timestamp.</li>
+      <li><strong>Your licence instance — under the key <code>asd.license_instance</code> (Pro
+        edition):</strong> the licence key, the <code>license_key_instance_id</code> issued by Dodo
+        Payments for this browser, the instance name “Chrome extension” and the time it was saved.
+        This is stored only if you enter a licence key.</li>
     </ul>
     <p>
       This storage is local to your browser profile and is not synchronised across devices
       (<code>chrome.storage.local</code>, not <code>storage.sync</code>). We cannot access it. It stays
-      in your browser until you change or clear it, or uninstall the extension.
+      in your browser until you change or clear it, remove the key, or uninstall the extension.
     </p>
 
-    <h3>3.3 Network requests — current version (0.1.0): none</h3>
+    <h3>3.3 Network requests — free build (0.1.0): none</h3>
     <p>
-      Version 0.1.0, the free edition on the Chrome Web Store, makes <strong>no network
-      requests</strong>. There is no analytics, no telemetry, no crash reporting, no advertising, no
-      remote code and no live payment or licence check. Pro checkout is not connected in this build,
-      so the extension never contacts a payment server either. That build is not tied to any server
-      of ours.
+      Version 0.1.0, the free edition, makes <strong>no network requests</strong>. There is no
+      analytics, no telemetry, no crash reporting, no advertising, no remote code and no licence
+      check in that build.
     </p>
 
-    <h3>3.4 Network requests — when Pro is enabled: the licence check only</h3>
+    <h3>3.4 Network requests — Pro edition (0.2.0): the licence check only</h3>
     <p>
-      When a later version switches on Pro licences, the extension will make exactly one kind of
-      network request: when you enter a licence key, reopen the extension with a key already stored,
-      or remove a key, the key is sent over HTTPS to <strong>Dodo Payments</strong>, our payment
-      provider, to activate, validate or deactivate it. The first time a key is entered it goes to
+      In version 0.2.0 the extension makes exactly one kind of network request: when you enter a
+      licence key, reopen the extension with a key already stored, or remove a key, the key is sent
+      over HTTPS to <strong>Dodo Payments</strong>, our payment provider, to activate, validate or
+      deactivate it. The first time a key is entered it goes to
       <code>live.dodopayments.com/licenses/activate</code>; later checks go to
       <code>live.dodopayments.com/licenses/validate</code>; removing a key goes to
       <code>live.dodopayments.com/licenses/deactivate</code>. The request contains only:
     </p>
     <ul>
       <li>the licence key you entered;</li>
-      <li>the Dodo Payments product it belongs to;</li>
       <li>the device instance ID Dodo Payments issues for this browser on activation
-        (<code>license_key_instance_id</code>), so that a key is activated once and only checked
-        afterwards — it is a random ID, tied to the activation and not to your device hardware.</li>
+        (<code>license_key_instance_id</code>) — a random ID tied to the activation, not to your
+        device hardware; and</li>
+      <li>the fixed instance name “Chrome extension”.</li>
     </ul>
     <p>
-      The answer tells the extension whether the key is active and which plan it is. That answer is
-      stored locally, as described above. The request does <strong>not</strong> contain any page
-      content, ASIN, price, sourcing log entry, calculator input, browsing history, your name, your
-      email address or your payment details. Nothing about what you diagnose ever leaves your
+      The answer tells the extension whether the key is active and which product it belongs to; that
+      answer is stored locally as described above. The request does <strong>not</strong> contain any
+      page content, ASIN, price, sourcing log entry, calculator input, browsing history, your name,
+      your email address or your payment details. Nothing about what you diagnose ever leaves your
       device, with or without a licence.
     </p>
     <div class="callout">
@@ -388,9 +388,9 @@
     <p>
       The small amount of data the extension keeps stays in Chrome's local extension storage on your
       device, protected by your browser profile and your device's security. The licence check travels
-      over HTTPS and carries only the key and the activation instance ID. Because we hold no user
-      database and the extension sends no page content anywhere, there is no server of ours holding
-      your diagnosis data to breach.
+      over HTTPS and carries only the licence key, the licence instance ID and the fixed instance
+      name “Chrome extension”. Because we hold no user database and the extension sends no page
+      content anywhere, there is no server of ours holding your diagnosis data to breach.
     </p>
 
     <h2 id="p10"><span class="num">10.</span>Children</h2>
@@ -433,10 +433,9 @@
       store listing and, where appropriate, inside the extension before they take effect.
     </p>
     <p>
-      This policy describes the 0.1.0 free edition on the Chrome Web Store, which makes no network
-      request, and the licence check that will apply when Pro is switched on in a later update, as
-      described in 3.4. Before a version that contacts Dodo Payments is published, this page will be
-      updated to name that version.
+      This policy describes both editions published on the Chrome Web Store: the 0.1.0 free edition,
+      which makes no network request, and the 0.2.0 Pro edition, whose licence check is described in
+      3.4.
     </p>
 
     <h2 id="p14"><span class="num">14.</span>Contact</h2>
@@ -466,8 +465,8 @@
     <h1>개인정보처리방침</h1>
     <p class="meta">
       <span>Sourcing Doctor for Amazon™ · 크롬 확장프로그램</span>
-      <span>0.1.0(무료판)</span>
-      <span>2026년 12월 21일 시행·최종 갱신</span>
+      <span>0.1.0(무료) 및 0.2.0(Pro) 버전</span>
+      <span>2026년 12월 24일 시행·최종 갱신</span>
     </p>
   </div>
 
@@ -476,9 +475,11 @@
       <strong>요약:</strong> Sourcing Doctor for Amazon™는 지금 보고 있는 아마존 상품 페이지를 사용자
       기기 안에서 읽어 FBA/FBM 수수료, 순이익, ROI, 최대매입가를 계산합니다. 그 페이지 내용은
       업로드되지 않고 서버에 저장되지 않으며 누구에게도 전달되지 않습니다. 계정도 분석 도구도
-      없습니다. 현재 <strong>0.1.0</strong> 빌드는 <strong>네트워크 요청을 전혀 하지 않습니다.</strong>
-      이후 업데이트에서 Pro 라이선스를 열면 기기 밖으로 나가는 정보는 사용자가 입력한 라이선스 키
-      하나이며, 유효한지 확인하기 위해 HTTPS로 Dodo Payments에 전송됩니다.
+      없습니다. 무료판 0.1.0은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong> 0.2.0 버전에서
+      기기 밖으로 나가는 정보는 라이선스 키, Dodo Payments가 발급한 기기 인스턴스 ID, 고정 인스턴스
+      이름 “Chrome extension”뿐이며, 라이선스 키를 입력하거나 다시 확인하거나 제거할 때만 HTTPS로
+      Dodo Payments에 전송되어 라이선스를 확인합니다. 라이선스 키를 입력하지 않으면 확장프로그램은
+      어떤 서버와도 통신하지 않습니다.
     </p>
   </div>
 
@@ -552,53 +553,50 @@
     </p>
     <ul>
       <li><strong>설정 — <code>asd.settings</code> 키:</strong> 인터페이스 언어(한국어/영어), 표시
-        통화(USD/KRW/JPY), 마켓(US/JP), 셀러 모드(US/KR/JP), 참고 환율(원/달러, 엔/달러), 계산기
-        입력값(판매가, 구매자 배송비, 매입가, 배대지·국제배송비, 검수·라벨비, 기타 비용, 광고비 %,
-        반품 충당 %, 목표 ROI, FBA 중량·사이즈 구분, FBA 수수료 직접 입력, FBM 자체 배송비, 관세율·
-        수입 부가세율과 적용 선택), 당일 무료 진단 사용 횟수(날짜와 사용 수)</li>
-      <li><strong>소싱 기록장 — <code>asd.log</code> 키:</strong> 사용자가 태그(좋음/보류/버림)와
-        메모를 붙여 저장하기로 한 상품 — 상품명, ASIN, URL, 마켓, 카테고리, 판매자, 계산 숫자,
-        태그, 메모, 시각. Pro판 기능입니다.</li>
-      <li><strong>라이선스 — <code>asd.license_instance</code> 키:</strong> 사용자가 입력한 Pro
-        라이선스 키, Dodo Payments가 이 브라우저에 발급한 기기 인스턴스 ID, 마지막 라이선스 확인
-        결과. 라이선스 키를 입력한 경우에만 저장합니다.</li>
+        통화(USD/KRW/JPY), 마켓(US/JP), 셀러 모드(US/KR/JP), 참고 환율, 계산기 입력값, 당일 무료
+        진단 사용 횟수(날짜와 사용 수), 그리고 Pro판에 한해 라이선스 기록(입력한 라이선스 키, 활성
+        여부, 요금제, 마지막 확인 상태, Dodo 라이선스 인스턴스 ID, Dodo 상품 ID, 확인 시각)</li>
+      <li><strong>소싱 기록장 — <code>asd.log</code> 키(Pro판):</strong> 사용자가 태그(좋음/보류/버림)와
+        메모를 붙여 저장하기로 한 상품 — 상품명, ASIN, URL, 마켓, 카테고리, 이행 방식(FBA/FBM),
+        셀러 모드, 계산 숫자, 태그, 메모, 시각</li>
+      <li><strong>라이선스 인스턴스 — <code>asd.license_instance</code> 키(Pro판):</strong> 라이선스
+        키, Dodo Payments가 이 브라우저에 발급한 <code>license_key_instance_id</code>, 인스턴스 이름
+        “Chrome extension”, 저장한 시각. 라이선스 키를 입력한 경우에만 저장합니다.</li>
     </ul>
     <p>
       이 저장소는 사용자 브라우저 프로필 안에만 있으며 기기 간에 동기화되지 않습니다
       (<code>chrome.storage.local</code>, <code>storage.sync</code> 아님). 저희는 접근할 수
-      없습니다. 사용자가 변경·삭제하거나 확장프로그램을 제거할 때까지 브라우저에 남습니다.
+      없습니다. 사용자가 변경·삭제하거나 키를 제거하거나 확장프로그램을 제거할 때까지 브라우저에 남습니다.
     </p>
 
-    <h3>3.3 네트워크 요청 — 현재 버전(0.1.0)은 없음</h3>
+    <h3>3.3 네트워크 요청 — 무료판(0.1.0): 없음</h3>
     <p>
-      크롬 웹 스토어에 게시된 무료판 0.1.0은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong>
-      분석 도구, 원격 측정, 오류 보고, 광고, 원격 코드, 실시간 결제·라이선스 확인이 모두 없습니다.
-      이 빌드에서는 Pro 결제가 연결되어 있지 않아 결제 서버와도 통신하지 않으며, 저희 서버 주소도
-      들어 있지 않습니다.
+      무료판 0.1.0은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong> 분석 도구, 원격 측정,
+      오류 보고, 광고, 원격 코드, 라이선스 확인이 모두 없습니다.
     </p>
 
-    <h3>3.4 네트워크 요청 — Pro를 열면 라이선스 확인 한 가지</h3>
+    <h3>3.4 네트워크 요청 — Pro판(0.2.0): 라이선스 확인 한 가지</h3>
     <p>
-      이후 버전에서 Pro 라이선스를 열면, 확장프로그램은 한 종류의 네트워크 요청만 합니다. 라이선스
-      키를 입력할 때, 이미 저장된 키가 있는 상태로 확장프로그램을 열 때, 키를 제거할 때, 그 키를
+      0.2.0 버전에서 확장프로그램은 한 종류의 네트워크 요청만 합니다. 라이선스 키를 입력할 때,
+      이미 저장된 키가 있는 상태로 확장프로그램을 열 때, 키를 제거할 때, 그 키를
       활성화·검증·비활성화하기 위해 <strong>Dodo Payments</strong>로 HTTPS 전송합니다. 키를 처음
       넣을 때는 <code>live.dodopayments.com/licenses/activate</code>, 이후 확인은
       <code>live.dodopayments.com/licenses/validate</code>, 키 제거는
-      <code>live.dodopayments.com/licenses/deactivate</code>로 갑니다. 담기는 내용은 다음 세
-      가지뿐입니다.
+      <code>live.dodopayments.com/licenses/deactivate</code>로 갑니다. 요청에 담기는 내용은 다음
+      세 가지뿐입니다.
     </p>
     <ul>
       <li>사용자가 입력한 라이선스 키</li>
-      <li>그 키가 속한 Dodo Payments 상품</li>
       <li>활성화할 때 Dodo Payments가 이 브라우저에 발급하는 기기 인스턴스 ID
-        (<code>license_key_instance_id</code>) — 키를 매번 다시 활성화하지 않고 확인만 하기 위한
-        무작위 ID이며, 기기 하드웨어와 연결되지 않습니다</li>
+        (<code>license_key_instance_id</code>) — 활성화에 묶인 무작위 ID이며, 기기 하드웨어와
+        연결되지 않습니다</li>
+      <li>고정 인스턴스 이름 “Chrome extension”</li>
     </ul>
     <p>
-      응답은 키가 유효한지와 요금제를 알려 주며, 그 결과만 위 3.2와 같이 로컬에 저장합니다. 이
-      요청에는 페이지 내용, ASIN, 가격, 소싱 기록, 계산기 입력값, 방문 기록, 이름, 이메일 주소,
-      결제 정보가 <strong>들어가지 않습니다</strong>. 라이선스가 있든 없든, 사용자가 무엇을
-      진단하는지는 기기 밖으로 나가지 않습니다.
+      응답은 키가 유효한지와 어떤 상품에 속하는지를 알려 주며, 그 결과만 위 3.2와 같이 로컬에
+      저장합니다. 이 요청에는 페이지 내용, ASIN, 가격, 소싱 기록, 계산기 입력값, 방문 기록, 이름,
+      이메일 주소, 결제 정보가 <strong>들어가지 않습니다</strong>. 라이선스가 있든 없든, 사용자가
+      무엇을 진단하는지는 기기 밖으로 나가지 않습니다.
     </p>
     <div class="callout">
       <p>
@@ -704,9 +702,10 @@
     <h2 id="q9"><span class="num">9.</span>안전성</h2>
     <p>
       확장프로그램이 보관하는 적은 양의 데이터는 사용자 기기의 Chrome 확장프로그램 로컬 저장소에
-      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 라이선스 확인은 HTTPS로 오가고 키와
-      활성화 인스턴스 ID만 담습니다. 저희가 사용자 데이터베이스를 보유하지 않고 진단 내용이
-      어디로도 전송되지 않으므로, 유출될 저희 서버에 진단 데이터가 없습니다.
+      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 라이선스 확인은 HTTPS로 오가고 라이선스
+      키, 라이선스 인스턴스 ID, 고정 인스턴스 이름 “Chrome extension”만 담습니다. 저희가 사용자
+      데이터베이스를 보유하지 않고 진단 내용이 어디로도 전송되지 않으므로, 유출될 저희 서버에
+      진단 데이터가 없습니다.
     </p>
 
     <h2 id="q10"><span class="num">10.</span>아동</h2>
@@ -748,9 +747,8 @@
       알립니다.
     </p>
     <p>
-      이 방침은 네트워크 요청을 하지 않는 크롬 웹 스토어의 무료판 0.1.0과, 이후 업데이트에서 Pro를
-      열 때 적용될 3.4의 라이선스 확인을 함께 설명합니다. Dodo Payments와 통신하는 버전을 게시하기
-      전에 이 페이지에서 해당 버전을 밝히도록 갱신합니다.
+      이 방침은 크롬 웹 스토어에 게시된 두 판을 함께 설명합니다. 네트워크 요청을 하지 않는 무료판
+      0.1.0과, 3.4의 라이선스 확인이 적용되는 Pro판 0.2.0입니다.
     </p>
 
     <h2 id="q14"><span class="num">14.</span>연락처</h2>
@@ -779,12 +777,12 @@
   <div class="wrap">
     <p>
       <strong>Sourcing Doctor for Amazon™</strong> ·
-      <span class="en">Privacy Policy · Version 0.1.0 · Last updated 21 December 2026</span>
-      <span class="ko">개인정보처리방침 · 0.1.0 · 2026년 12월 21일 최종 갱신</span>
+      <span class="en">Privacy Policy · Versions 0.1.0 (free) and 0.2.0 (Pro) · Last updated 24 December 2026</span>
+      <span class="ko">개인정보처리방침 · 0.1.0(무료) 및 0.2.0(Pro) · 2026년 12월 24일 최종 갱신</span>
     </p>
     <p>
-      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea). Pro payments, when enabled, are handled by Dodo Payments as merchant of record.</span>
-      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국). Pro 결제가 열되면 기록 판매자인 Dodo Payments가 처리합니다.</span>
+      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea). Pro payments are handled by Dodo Payments as merchant of record.</span>
+      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국). Pro 결제는 기록 판매자인 Dodo Payments가 처리합니다.</span>
     </p>
     <nav aria-label="Footer">
       <a href="index.html"><span class="en">Product &amp; pricing</span><span class="ko">제품·가격</span></a>
