@@ -6,6 +6,7 @@
 <title>Sourcing Doctor for Amazon™ — FBA &amp; FBM profit, ROI and max buy price on the Amazon product page</title>
 <meta name="description" content="Sourcing Doctor for Amazon™ is a Chrome extension that calculates Amazon fees, net payout, net profit, ROI and max buy price locally on the product page you are viewing. Free fee calculator; Pro $9.99/month or $59/year.">
 <meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://capo7200.github.io/amazon-sourcing-doctor/index.html">
 <link rel="icon" href="icon48.png" type="image/png">
 <style>
@@ -22,6 +23,7 @@
     }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -130,6 +132,24 @@
 
 <main class="wrap">
 
+<!-- After-payment onboarding. Visible only with ?purchase=success -->
+<section id="proOnboarding" class="callout" hidden>
+  <p class="fineprint" style="margin:0 0 4px;color:var(--accent-ink);font-weight:600"><span class="en">Payment received</span><span class="ko">결제가 완료되었습니다</span></p>
+  <h2 class="sec" style="margin:0 0 8px"><span class="en">3 steps to turn on Pro</span><span class="ko">Pro를 켜는 3단계</span></h2>
+  <ol class="steps en" lang="en">
+    <li><strong>Copy your licence key.</strong> Dodo Payments emails it with your receipt, usually within a minute. Check your spam folder if you do not see it.</li>
+    <li><strong>Open the extension.</strong> Pin <em>Sourcing Doctor for Amazon</em> in Chrome, open an Amazon.com or Amazon.co.jp product page, then click the icon. <a href="https://chromewebstore.google.com/detail/sourcing-doctor-for-amazo/jadipgfbfejiccoackghbdbpbaggclho" rel="noopener">Install the free edition</a></li>
+    <li><strong>Activate Pro.</strong> Open the <em>Pro</em> tab, paste the key, and press <em>Activate</em>. You will see "Pro active".</li>
+  </ol>
+  <ol class="steps ko" lang="ko">
+    <li><strong>라이선스 키 복사.</strong> Dodo Payments가 영수증과 함께 보통 1분 안에 이메일로 보냅니다. 보이지 않으면 스팸함을 확인하세요.</li>
+    <li><strong>확장프로그램 열기.</strong> Chrome에서 Sourcing Doctor for Amazon을 고정한 뒤 Amazon.com 또는 Amazon.co.jp 상품 페이지를 열고 아이콘을 누릅니다. <a href="https://chromewebstore.google.com/detail/sourcing-doctor-for-amazo/jadipgfbfejiccoackghbdbpbaggclho" rel="noopener">무료판 설치</a></li>
+    <li><strong>Pro 활성화.</strong> Pro 탭에서 키를 붙여넣고 활성화를 누르면 "Pro 활성화됨"이 표시됩니다.</li>
+  </ol>
+  <p style="margin:8px 0 0"><button type="button" class="btn sm" id="obCopyKey" hidden><span class="en">Copy licence key</span><span class="ko">라이선스 키 복사</span></button> <span id="obCopyMsg" class="fineprint"></span></p>
+  <p class="fineprint" style="margin:8px 0 0"><span class="en">No email within 10 minutes? Write to capostudio.biz@gmail.com and we will send it again. 14-day refund, any reason. One key works on up to 3 browser profiles; removing the key frees the slot. No Keepa charts, no sales estimates.</span><span class="ko">10분이 지나도 메일이 오지 않으면 capostudio.biz@gmail.com으로 알려 주세요. 14일 환불(이유 불문). 키 하나로 브라우저 프로필 3개까지 사용할 수 있고, 키를 제거하면 자리가 비워집니다. Keepa 차트와 판매량 추정은 없습니다.</span></p>
+</section>
+
 <!-- ==================== ENGLISH ==================== -->
 <div class="en" lang="en">
 
@@ -138,7 +158,8 @@
     <p class="lead">
       Sourcing Doctor for Amazon™ is a Chrome extension that calculates Amazon FBA/FBM fees, net payout,
       net profit, ROI, break-even price and max buy price from the page you have open. Everything runs
-      inside your browser: no account, no server, no refresh, no device lock.
+      inside your browser: no account, no server, no refresh, no machine fingerprint. A Pro licence
+      key works on up to 3 browser profiles.
     </p>
     <ul class="tags">
       <li>Chrome extension</li>
@@ -281,8 +302,8 @@
         <tr>
           <th scope="row">Licence</th>
           <td>—</td>
-          <td class="pro">One key works in every browser you use — no device limit, no machine fingerprint</td>
-          <td class="pro">One key works in every browser you use — no device limit, no machine fingerprint</td>
+          <td class="pro">One key on up to 3 browser profiles. Remove a key to free a slot. No machine fingerprint.</td>
+          <td class="pro">One key on up to 3 browser profiles. Remove a key to free a slot. No machine fingerprint.</td>
         </tr>
         <tr>
           <th scope="row">Updates and support</th>
@@ -382,7 +403,8 @@
     <p class="lead">
       Sourcing Doctor for Amazon™는 열어 둔 아마존 상품 페이지에서 FBA/FBM 수수료, 실수령액, 순이익, ROI,
       손익분기 판매가, 최대매입가를 계산하는 크롬 확장프로그램입니다. 모든 처리는 브라우저 안에서
-      이루어지며 계정도 서버도 없고, 새로고침도 기기 잠금도 없습니다.
+      이루어지며 계정도 서버도 없고, 새로고침도 기기 지문도 없습니다. Pro 라이선스 키 하나로 브라우저
+      프로필 3개까지 사용할 수 있습니다.
     </p>
     <ul class="tags">
       <li>크롬 확장프로그램</li>
@@ -519,8 +541,8 @@
         <tr>
           <th scope="row">라이선스</th>
           <td>—</td>
-          <td class="pro">키 하나로 쓰는 모든 브라우저에서 사용 — 기기 수 제한·기기 지문 없음</td>
-          <td class="pro">키 하나로 쓰는 모든 브라우저에서 사용 — 기기 수 제한·기기 지문 없음</td>
+          <td class="pro">라이선스 키 하나로 브라우저 프로필 3개까지 사용. 키를 제거하면 자리가 비워집니다. 기기 지문 없음.</td>
+          <td class="pro">라이선스 키 하나로 브라우저 프로필 3개까지 사용. 키를 제거하면 자리가 비워집니다. 기기 지문 없음.</td>
         </tr>
         <tr>
           <th scope="row">업데이트·지원</th>
@@ -615,8 +637,8 @@
   <div class="wrap">
     <p>
       <strong>Sourcing Doctor for Amazon™</strong> ·
-      <span class="en">Product &amp; pricing · Version 0.2.0 · Last updated 27 December 2026</span>
-      <span class="ko">제품·가격 · 0.2.0 · 2026년 12월 27일 최종 갱신</span>
+      <span class="en">Product &amp; pricing · Version 0.2.0 · Last updated 29 December 2026</span>
+      <span class="ko">제품·가격 · 0.2.0 · 2026년 12월 29일 최종 갱신</span>
     </p>
     <p>
       <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea).</span>
@@ -653,7 +675,7 @@
     Array.prototype.forEach.call(buttons, function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
-    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + (lang === 'ko' ? '#ko' : '#en')); } catch (e) {}
   }
   Array.prototype.forEach.call(buttons, function (b) {
     b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
@@ -666,6 +688,43 @@
   if (hash && hash !== 'en' && hash !== 'ko') {
     var target = document.getElementById(hash);
     if (target) target.scrollIntoView();
+  }
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('purchase') !== 'success') return;
+  var key = q.get('license_key') || '';
+  // Remove the licence key and other Dodo parameters from the address bar and history.
+  if (key) {
+    try {
+      q.delete('license_key');
+      q.delete('email');
+      q.delete('subscription_id');
+      q.delete('status');
+      var rest = q.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    } catch (e) {}
+  }
+  var box = document.getElementById('proOnboarding');
+  if (box) box.hidden = false;
+  var btn = document.getElementById('obCopyKey');
+  var msg = document.getElementById('obCopyMsg');
+  function isKo() { return document.documentElement.getAttribute('data-lang') === 'ko'; }
+  if (key && btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(function () {
+          msg.textContent = isKo() ? '복사됨.' : 'Copied.';
+        }, function () {
+          msg.textContent = isKo() ? '복사하지 못했습니다. 이메일의 키를 사용하세요.' : 'Copy failed. Use the key from your email.';
+        });
+      } else {
+        msg.textContent = isKo() ? '이 브라우저에서는 복사를 쓸 수 없습니다. 이메일의 키를 사용하세요.' : 'Copy is not available in this browser. Use the key from your email.';
+      }
+    });
   }
 })();
 </script>
